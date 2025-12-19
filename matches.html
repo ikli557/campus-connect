@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Find a Friend – Map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 20px;
+  }
+  .alert { background: #e96a86; color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: none; }
+  .card { background: white; border-radius: 10px; padding: 20px; max-width: 400px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: none; }
+  .card h2 { margin-top: 0; }
+  .distance { color: #555; margin-bottom: 10px; }
+  .reasons { margin: 10px 0; }
+  button { padding: 10px 15px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+  .yes { background: #2196f3; color: white; margin-right: 10px; }
+  .no { background: #ccc; }
+  #map { margin-top: 20px; height: 300px; border-radius: 10px; display: none; }
+</style>
+</head>
+<body>
+
+<div id="matchAlert" class="alert">🔔 You have a match nearby!</div>
+
+<div id="profileCard" class="card">
+  <h2 id="name">Alex</h2>
+  <div class="distance" id="distance">1.4 km away</div>
+  <strong>Why you matched:</strong>
+  <ul class="reasons" id="reasons"></ul>
+  <p><strong>Meet up?</strong></p>
+  <button class="yes" onclick="acceptMeetup()">Yes</button>
+  <button class="no" onclick="declineMeetup()">No</button>
+</div>
+
+<!-- Leaflet map container -->
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const aiResponse = {
+  compatibility_score: 84,
+  within_alert_radius: true,
+  trigger_match_alert: true,
+  reasons: [
+    "You both enjoy studying in groups",
+    "Similar energy levels make hangouts comfortable",
+    "Shared interest in technology and campus events"
+  ]
+};
+
+const matchedUser = {
+  name: "Alex",
+  distance: "1.4 km",
+  // example coordinates (latitude, longitude)
+  lat: 40.73061,
+  lng: -73.935242
+};
+
+// Show match alert and profile card
+function showMatch() {
+  if (aiResponse.trigger_match_alert) {
+    document.getElementById("matchAlert").style.display = "block";
+    document.getElementById("profileCard").style.display = "block";
+
+    document.getElementById("name").innerText = matchedUser.name;
+    document.getElementById("distance").innerText = matchedUser.distance + " away";
+
+    const reasonsList = document.getElementById("reasons");
+    reasonsList.innerHTML = "";
+    aiResponse.reasons.forEach(reason => {
+      const li = document.createElement("li");
+      li.innerText = reason;
+      reasonsList.appendChild(li);
+    });
+  }
+}
+
+// Accept meetup → show map
+function acceptMeetup() {
+  document.getElementById("map").style.display = "block";
+
+  // Use browser geolocation for current user (if allowed)
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition((pos) => {
+      const userLat = pos.coords.latitude;
+      const userLng = pos.coords.longitude;
+
+      // Initialize Leaflet map centered between users
+      const map = L.map('map').setView([ (userLat + matchedUser.lat)/2, (userLng + matchedUser.lng)/2 ], 13);
+
+      // Add OpenStreetMap tiles
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+      }).addTo(map);
+
+      // Add markers for both users
+      L.marker([userLat, userLng]).addTo(map).bindPopup('You are here').openPopup();
+      L.marker([matchedUser.lat, matchedUser.lng]).addTo(map).bindPopup(`${matchedUser.name}`).openPopup();
+    }, (err) => {
+      alert('Unable to get your location: ' + err.message);
+    });
+  } else {
+    alert('Geolocation is not supported by your browser.');
+  }
+}
+
+function declineMeetup() {
+  alert("Maybe later!");
+  document.getElementById("profileCard").style.display = "none";
+}
+
+showMatch();
+</script>
+
+</body>
+</html>

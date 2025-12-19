@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Forgot password</title>
+    <link rel="stylesheet" href="../styles/base.css">
+    <link rel="stylesheet" href="../styles/auth.css">
+  </head>
+  <body>
+    <div class="page-bg">
+      <div class="login-card">
+        <div class="brand">
+          <div class="logo">❤</div>
+          <h1>Reset password</h1>
+          <p class="lead">Enter your email to reset your password</p>
+        </div>
+
+        <form id="forgotForm">
+          <label class="field"><span class="field-label">Email</span><input id="forgotEmail" class="input" type="email" required></label>
+          <label class="field"><span class="field-label">New password</span><input id="forgotNew" class="input" type="password" required></label>
+          <label class="field"><span class="field-label">Confirm</span><input id="forgotConfirm" class="input" type="password" required></label>
+          <button id="forgotBtn" class="btn" type="submit">Reset password</button>
+          <div style="margin-top:12px"><a href="login.html" class="link">Back to Sign in</a></div>
+        </form>
+      </div>
+    </div>
+    <script>
+      document.getElementById('forgotForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const email = document.getElementById('forgotEmail').value;
+        const a = document.getElementById('forgotNew').value;
+        const b = document.getElementById('forgotConfirm').value;
+        if(!email || !a || a!==b){ alert('Provide matching values'); return }
+        const profile = JSON.parse(localStorage.getItem('profile')||'{}')
+        if(profile.email !== email){ alert('No account found for that email'); return }
+        profile.password = a
+        localStorage.setItem('profile', JSON.stringify(profile))
+        alert('Password reset — you can now sign in')
+        window.location.href = 'login.html'
+      })
+    </script>
+  </body>
+</html>

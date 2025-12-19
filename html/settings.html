@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/auth.css">
+</head>
+<body>
+
+  <div class="page-bg">
+    <div class="login-card" role="main" aria-labelledby="settings-title">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">❤</div>
+        <h1 id="settings-title">Settings</h1>
+        <p class="lead">Personalize your profile and preferences.</p>
+      </div>
+
+      <form id="settingsForm" class="login-form" action="#" method="post" novalidate>
+        <div class="avatar-row">
+          <div class="avatar-preview" id="avatarPreview">A</div>
+          <div style="flex:1">
+            <label class="field">
+              <span class="field-label">Display name</span>
+              <input id="displayName" name="name" type="text" class="input" placeholder="Your name">
+            </label>
+
+            <label class="field">
+              <span class="field-label">Email</span>
+              <input id="settingsEmail" name="email" type="email" class="input" placeholder="you@example.com" required>
+            </label>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Profile picture</span>
+          <input id="avatarFile" name="avatar" type="file" accept="image/*" class="input-file">
+        </label>
+
+        <label class="field">
+          <span class="field-label">Password</span>
+          <input id="settingsPassword" name="password" type="password" class="input" placeholder="New password" required>
+        </label>
+
+        <div class="row" style="gap:12px; margin-top:8px">
+          <label class="field" style="flex:1">
+            <span class="field-label">Theme</span>
+            <select id="themeSelect" class="input">
+              <option value="default">Default</option>
+              <option value="romance">Romantic</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+
+          <button id="saveSettings" class="btn" type="button">Save</button>
+        </div>
+
+        <div class="options" style="margin-top:12px; justify-content:flex-start">
+          <a href="../login.html" class="link">← Back to Sign in</a>
+          <span class="sep">•</span>
+          <a href="chat.html" class="link">Open Chat</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../scripts/app.js"></script>
+  <a class="back-home" href="../index.html" aria-label="Back to home">←</a>
+</body>
+</html>

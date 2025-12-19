@@ -1,0 +1,57 @@
+/* =========================
+   CONTACT PAGE
+========================= */
+.contact-container {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.contact-container .card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(255, 138, 162, 0.2);
+}
+
+.contact-container input,
+.contact-container textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #e96a86;
+}
+
+.contact-container button {
+  background: #ff8aa2;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.contact-container button:hover {
+  opacity: 0.9;
+}
+
+.feedback-card {
+  border-bottom: 1px solid #ffe2eb;
+  padding: 10px 0;
+}
+
+.feedback-card b {
+  color: #e96a86;
+}
+
+.feedback-card small {
+  color: #777;
+}
+
+.feedback-card p {
+  margin: 5px 0 0;
+}

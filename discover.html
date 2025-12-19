@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discover</title>
+<style>
+  /* Basic page styling */
+  body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f3f4f6; }
+  header { background:#ff8aa2; color:white; padding:10px 20px; display:flex; justify-content:space-between; align-items:center; }
+  .home-user { display:flex; align-items:center; gap:8px; }
+  .home-avatar { width:40px; height:40px; border-radius:50%; background-color:#eee; background-size:cover; background-position:center; }
+  main { padding:20px; }
+  .user-card { background:white; padding:15px; border-radius:8px; margin-bottom:15px; display:flex; align-items:center; gap:12px; }
+  .user-card img { width:50px; height:50px; border-radius:50%; object-fit:cover; }
+  .user-info { display:flex; flex-direction:column; }
+  h2 { margin-top:0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>Campus Connect - Discover</div>
+  <div id="homeUser" class="home-user">
+    <div id="homeAvatar" class="home-avatar"></div>
+    <span id="homeName">Guest</span>
+  </div>
+</header>
+
+<main>
+  <h2>Discover Users</h2>
+  <div id="usersList"></div>
+</main>
+
+<script>
+  // --------------------------
+  // USER SESSION DISPLAY
+  // --------------------------
+  const username = localStorage.getItem('username');
+  const avatar = localStorage.getItem('avatar');
+
+  const homeName = document.getElementById('homeName');
+  const homeAvatar = document.getElementById('homeAvatar');
+
+  if(username) homeName.textContent = username;
+  if(avatar) homeAvatar.style.backgroundImage = `url('${avatar}')`;
+
+  // --------------------------
+  // LOAD OTHER USERS
+  // --------------------------
+  // Mock users stored in localStorage (example structure)
+  // Each user is {username, bio, avatar}
+  let users = JSON.parse(localStorage.getItem('users') || '[]');
+
+  // Remove current user from discover list
+  if(username){
+    users = users.filter(u => u.username !== username);
+  }
+
+  const usersList = document.getElementById('usersList');
+  usersList.innerHTML = '';
+
+  if(users.length === 0){
+    usersList.innerHTML = '<p>No users found. Ask others to sign up!</p>';
+  } else {
+    users.forEach(u => {
+      const card = document.createElement('div');
+      card.className = 'user-card';
+      card.innerHTML = `
+        <img src="${u.avatar || 'https://via.placeholder.com/50'}" alt="Avatar">
+        <div class="user-info">
+          <strong>${u.username}</strong>
+          <span>${u.bio || 'No bio provided'}</span>
+        </div>
+      `;
+      usersList.appendChild(card);
+    });
+  }
+</script>
+
+</body>
+</html>

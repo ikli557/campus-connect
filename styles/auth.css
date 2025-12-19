@@ -1,0 +1,117 @@
+/* auth.css - styles for login, signup and settings pages */
+.login-card{
+  width: 100%;
+  max-width: 420px;
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 36px 32px;
+  box-shadow: 0 10px 30px rgba(17,24,39,0.12), 0 2px 6px rgba(17,24,39,0.06);
+  transform-origin: center;
+  animation: cardEnter 520ms cubic-bezier(.22,.9,.31,1) both;
+  margin: 0 auto; /* center inside page-bg */
+}
+
+.brand h1{ margin:0; font-size:20px; color:var(--text); font-weight:600 }
+.brand .lead{ margin:6px 0 0; font-size:13px; color:var(--muted) }
+
+.login-form{ display:block; margin-top:6px }
+.field{ display:block; margin-bottom:14px }
+.field-label{ display:block; font-size:12px; color:#374151; margin-bottom:8px }
+
+.input{
+  width:100%;
+  padding: 12px 14px;
+  font-size:14px;
+  background:var(--input-bg); /* subtle pane */
+  border-radius:10px;
+  border: none; /* no border */
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  color: var(--text);
+}
+.input::placeholder{ color:rgba(156,163,175,0.9) }
+.input:focus{
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99,102,241,0.12), inset 0 1px 0 rgba(255,255,255,0.06);
+  background: var(--card-bg);
+}
+
+.btn{
+  width:100%;
+  margin-top:6px;
+  padding:12px 14px;
+  font-weight:600;
+  color:white;
+  background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+  border-radius:10px;
+  border: none;
+  cursor:pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+.btn:hover{ transform: translateY(-2px); box-shadow: 0 14px 40px rgba(124,58,237,0.18) }
+
+.options{ display:flex; justify-content:center; gap:8px; margin-top:12px; align-items:center }
+.link{ color:#4f46e5; text-decoration:none; font-size:13px }
+.link:hover{ text-decoration:underline }
+.sep{ color:#9ca3af }
+
+@keyframes cardEnter{ from{ opacity:0; transform: translateY(16px) scale(.995) } to{ opacity:1; transform: translateY(0) scale(1) } }
+.login-card:hover{ transform: translateY(-4px); transition: transform 220ms cubic-bezier(.22,.9,.31,1) }
+
+/* settings specifics */
+.avatar-row{ display:flex; gap:14px; align-items:center }
+.avatar-preview{ width:86px; height:86px; border-radius:12px; background:linear-gradient(135deg,var(--logo-1),var(--logo-2)); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--accent-1); font-size:24px; background-size:cover; background-position:center }
+.input-file{ padding:8px 6px }
+
+/* avatar circle button */
+.avatar-circle{ width:86px; height:86px; border-radius:50%; background:linear-gradient(135deg,var(--logo-1),var(--logo-2)); display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--accent-1); cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,0.06); position:relative }
+.avatar-circle .plus{ font-size:34px; line-height:1; transform:translateY(-2px) }
+.avatar-circle img{ width:100%; height:100%; object-fit:cover; border-radius:50%; display:block }
+
+/* responsive */
+@media (max-width:800px){
+  .login-card{ padding:24px }
+  .avatar-row{ flex-direction:row }
+  .chat-wrap{ flex-direction:column }
+}
+
+
+:root[data-theme='romance']{ --logo-1: #ff8aa2; --logo-2: #ff5f7a }
+
+.profile-card{ transition: opacity 260ms ease, transform 260ms ease }
+/* theme hook */
+:root[data-theme='romance'] .logo{ background:linear-gradient(135deg,var(--romance-1),var(--romance-2)) }
+
+/* Profile dashboard styles */
+.profile-card{ max-width:980px; margin: 0 auto }
+.profile-header{ display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px; align-items:flex-start }
+/* transition helpers for swapping content */
+.profile-card{ transition: opacity 260ms ease, transform 260ms ease }
+.profile-card.fade-out{ opacity:0; transform: translateY(8px) }
+.profile-card.fade-in{ opacity:1; transform: translateY(0) }
+.profile-meta{ display:flex; gap:14px; align-items:center }
+.profile-avatar{ width:110px; height:110px; border-radius:14px; background-size:cover; background-position:center }
+.profile-identity h1{ margin:0; font-size:22px }
+.profile-identity .lead{ margin:6px 0 0; color:#6b7280 }
+.profile-actions{ display:flex; gap:12px; align-items:center }
+.profile-edit{ padding:8px 14px; border-radius:10px; display:inline-block; text-decoration:none }
+.profile-edit.btn{ background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:#fff }
+.profile-body{ padding-top:8px }
+.profile-grid{ display:grid; grid-template-columns:1fr 1fr 220px; gap:18px }
+.profile-card-section{ background:var(--card-bg); padding:14px; border-radius:10px; box-shadow:0 6px 18px rgba(17,24,39,0.04) }
+.muted{ color:var(--muted); white-space:pre-wrap }
+.profile-stats{ display:flex; gap:12px; justify-content:space-between; align-items:center }
+.stat{ background:linear-gradient(180deg,var(--bg-mid),var(--bg-end)); padding:12px; border-radius:10px; text-align:center; flex:1 }
+.stat-value{ font-weight:700; font-size:20px }
+.stat-label{ font-size:12px; color:#6b7280 }
+
+@media (max-width:900px){
+  .profile-grid{ grid-template-columns:1fr; }
+  .profile-avatar{ width:96px; height:96px }
+  .profile-header{ flex-direction:column; align-items:center; text-align:center }
+  .profile-actions{ margin-top:12px }
+  .app-header{ padding:10px 12px }
+  .page-bg{ padding:20px 12px; min-height: calc(100vh - var(--header-height, 72px)) }
+}

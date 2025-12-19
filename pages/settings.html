@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/auth.css">
+</head>
+<body>
+
+  <div class="page-bg">
+    <div class="login-card" role="main" aria-labelledby="settings-title">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">❤</div>
+        <h1 id="settings-title">Settings</h1>
+        <p class="lead">Personalize your profile and preferences.</p>
+      </div>
+
+      <form id="settingsForm" class="login-form" action="#" method="post" novalidate>
+        <!-- Top row: avatar + identity -->
+        <div class="avatar-row" style="align-items:center;gap:18px">
+          <div class="avatar-circle" id="avatarBtn" title="Upload avatar">
+            <span class="plus">+</span>
+            <input id="avatarFile" name="avatar" type="file" accept="image/*" class="input-file hidden" aria-hidden="true">
+          </div>
+
+          <div style="flex:1;min-width:0">
+            <label class="field">
+              <span class="field-label">Display name</span>
+              <input id="displayName" name="name" type="text" class="input" placeholder="Your display name">
+            </label>
+
+            <label class="field">
+              <span class="field-label">Email</span>
+              <input id="settingsEmail" name="email" type="email" class="input" placeholder="you@example.com" readonly>
+            </label>
+          </div>
+        </div>
+
+        <!-- Theme and save -->
+        <div style="display:flex;gap:12px;align-items:center;margin-top:6px;flex-wrap:wrap">
+          <label class="field" style="flex:1;min-width:180px;margin:0">
+            <span class="field-label">Theme</span>
+            <select id="themeSelect" class="input">
+              <option value="default">Default</option>
+              <option value="romance">Romantic</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+
+          <div style="min-width:140px">
+            <button id="saveSettings" class="btn" type="button">Save profile</button>
+          </div>
+        </div>
+
+        <!-- Account settings section -->
+        <hr style="margin:18px 0;border:none;border-top:1px solid #f3f4f6">
+        <h3 style="margin:0 0 12px">Account details</h3>
+        <label class="field">
+          <span class="field-label">Personality (choose one)</span>
+          <select id="personality" class="input">
+            <option value="open">Open & Adventurous</option>
+            <option value="calm">Calm & Thoughtful</option>
+            <option value="funny">Playful & Funny</option>
+            <option value="romantic">Romantic</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">About you</span>
+          <textarea id="about" class="input" placeholder="Describe who you are" rows="4"></textarea>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Hobbies (comma separated)</span>
+          <input id="hobbies" class="input" placeholder="hiking, cooking, movies">
+        </label>
+
+        <label class="field">
+          <span class="field-label">What you like in a partner</span>
+          <textarea id="likes" class="input" placeholder="Describe your ideal partner" rows="3"></textarea>
+        </label>
+
+        <!-- Password settings -->
+        <hr style="margin:18px 0;border:none;border-top:1px solid #f3f4f6">
+        <h3 style="margin:0 0 12px">Password</h3>
+        <label class="field">
+          <span class="field-label">Current password</span>
+          <input id="currentPassword" name="currentPassword" type="password" class="input" placeholder="Current password">
+        </label>
+
+        <label class="field">
+          <span class="field-label">New password</span>
+          <input id="newPassword" name="newPassword" type="password" class="input" placeholder="New password">
+        </label>
+
+        <label class="field">
+          <span class="field-label">Confirm new password</span>
+          <input id="confirmPassword" name="confirmPassword" type="password" class="input" placeholder="Confirm password">
+        </label>
+
+        <div style="display:flex;gap:12px;margin-top:8px;align-items:center">
+          <button id="changePassword" class="btn" type="button">Change password</button>
+          <a href="forgot.html" class="link">Forgot password?</a>
+        </div>
+
+        <div class="options" style="margin-top:16px; justify-content:flex-start">
+          <a href="login.html" class="link">← Back to Sign in</a>
+          <span class="sep">•</span>
+          <a href="chat.html" class="link">Open Chat</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../scripts/app.js"></script>
+  <a class="back-home" href="../index.html" aria-label="Back to home">←</a>
+</body>
+</html>

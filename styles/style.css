@@ -1,0 +1,87 @@
+*{box-sizing:border-box}
+/* Use central theme variables from base.css */
+.app-header{padding:16px 20px;background:linear-gradient(90deg,var(--logo-1),var(--logo-2));color:var(--card-bg)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+.home-user{margin-left:auto}
+.brand .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(180deg,var(--logo-1),var(--logo-2))}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(0,0,0,0.06);background:var(--nav-bg);position:sticky;top:0;z-index:5; justify-content: center;}
+.nav-link{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:20px; }
+.nav-link:hover{background:rgba(0,0,0,0.04)}
+.nav-link.active{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#fff}
+.page{min-height:60vh}
+main{padding:20px;display:grid;gap:20px}
+.hero{max-width:720px;margin:60px auto;text-align:center}
+.hero-banner{position:relative;max-width:1000px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.hero-banner .bg{width:100%;height:70vh;background-image: url('/image.png');background-size:cover;background-position:center;background-repeat:no-repeat}
+.hero-banner .bg .hero-img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-banner .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;pointer-events:none}
+.overlay-content{padding:20px}
+.overlay-title{font-size:36px;line-height:1.2;margin:0 0 10px}
+.overlay-sub{font-size:18px;margin:0 0 16px}
+.hero-content{padding:20px}
+.hero-actions{display:flex;gap:12px;justify-content:center;margin-top:12px}
+.hero h1{font-size:32px;line-height:1.2;margin:0 0 12px}
+.hero p{font-size:16px;margin:0 0 20px}
+.cta-buttons{display:flex;gap:12px;justify-content:center}
+.btn{background:var(--accent-1);color:#fff;border:none;border-radius:24px;padding:10px 16px;text-decoration:none;display:inline-block}
+.btn.alt{background:var(--card-bg);color:var(--text);border:1px solid rgba(0,0,0,0.06)}
+.form-wrap{max-width:440px;margin:24px auto}
+.card{background:var(--card-bg);border:1px solid rgba(0,0,0,0.06);border-radius:12px;padding:14px;display:grid;gap:10px;box-shadow:0 4px 8px rgba(0,0,0,.06)}
+label{display:grid;gap:6px}
+.row{display:flex;gap:8px;align-items:center}
+button{background:var(--accent-1);color:#fff;border:none;border-radius:24px;padding:10px 14px;cursor:pointer}
+button:hover{opacity:.95}
+.hidden{display:none}
+#evtList li,#messages li{padding:4px 0;border-bottom:1px solid #e5e7eb}
+
+/* Chat (WhatsApp-like) */
+.chat-layout{display:flex;gap:12px;height:70vh}
+.chat-sidebar{width:280px;background:var(--card-bg);border:1px solid rgba(0,0,0,0.06);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.chat-sidebar-header{padding:12px 14px;font-weight:600;border-bottom:1px solid #eee}
+.chat-actions{display:flex;gap:8px;padding:10px}
+.chat-input{flex:1;border:1px solid #ddd;border-radius:20px;padding:8px 12px}
+.chat-list{list-style:none;margin:0;padding:0;overflow:auto}
+.chat-list li{padding:10px 12px;border-bottom:1px solid #f0f0f0;cursor:pointer;display:flex;gap:10px;align-items:center}
+.chat-list li:hover{background:#f9f9f9}
+.chat-avatar{width:40px;height:40px;border-radius:50%;background:#ddd;overflow:hidden;flex-shrink:0}
+.chat-avatar img{width:100%;height:100%;object-fit:cover}
+.chat-meta{flex:1;display:grid;gap:2px}
+.chat-name-row{display:flex;justify-content:space-between;align-items:center}
+.chat-name{font-weight:600}
+.chat-time{font-size:12px;opacity:.7}
+.chat-preview{font-size:13px;color:#666}
+.chat-unread{min-width:20px;height:20px;border-radius:10px;background:var(--accent-1);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.chat-window{flex:1;background:var(--bg-mid);border:1px solid rgba(0,0,0,0.04);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.chat-header{padding:12px 14px;background:var(--card-bg);border-bottom:1px solid rgba(0,0,0,0.04)}
+.chat-title{font-weight:600}
+.typing{font-size:12px;color:#666}
+.messages{flex:1;overflow:auto;padding:16px;background-image:radial-gradient(rgba(0,0,0,0.025) 1px, transparent 1px);background-size:12px 12px}
+.bubble{max-width:68%; padding:10px 12px; border-radius:16px; margin:6px 0; font-size:14px; line-height:1.4; position:relative; box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.bubble.other{background:var(--card-bg);border:1px solid rgba(0,0,0,0.06);color:var(--text);margin-right:auto}
+.bubble.me{background:var(--accent-1);color:#fff;margin-left:auto}
+.bubble .meta{font-size:11px;opacity:.9;margin-top:4px;display:flex;gap:6px;align-items:center}
+.tick{font-size:12px;opacity:.9}
+.tick.read{content:'✓✓'}
+.composer{display:flex;gap:8px;padding:10px;background:var(--card-bg);border-top:1px solid rgba(0,0,0,0.04)}
+.composer-input{flex:1;border:1px solid #ddd;border-radius:20px;padding:10px 14px}
+
+.swipe-container{position:relative;max-width:480px;margin:0 auto}
+.swipe-stack{position:relative;height:70vh}
+.person-card{position:absolute;inset:0;margin:auto;width:90%;height:80%;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.2);background:#eee;touch-action:none}
+.card-img{width:100%;height:100%;object-fit:cover;display:block}
+.info-overlay{position:absolute;left:0;right:0;bottom:0;padding:16px;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
+.info-overlay h2{margin:0;font-size:24px;font-weight:700}
+.info-overlay p{margin:6px 0 0;font-size:14px}
+.action-btns{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:space-evenly;pointer-events:auto}
+.btn{width:56px;height:56px;border:none;border-radius:50%;background:var(--card-bg);font-size:24px;line-height:56px;color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.btn.like{color:var(--accent-1)}
+.btn.super{color:var(--accent-2)}
+
+
+
+
+.overlay{ /* transparent overlay layer so image remains visible underneath */
+    background: linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.12));
+    height: 100%;
+    pointer-events:none;
+}

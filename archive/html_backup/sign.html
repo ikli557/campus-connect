@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- archived original root sign.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Sign Up</title>
+	<link rel="stylesheet" href="styles/base.css">
+	<link rel="stylesheet" href="styles/auth.css">
+</head>
+<body>
+
+	<div class="page-bg">
+		<div class="login-card" role="main" aria-labelledby="signup-title">
+			<div class="brand">
+				<div class="logo" aria-hidden="true">❤</div>
+				<h1 id="signup-title">Create account</h1>
+				<p class="lead">Join DatingSite — meet people who share your interests.</p>
+			</div>
+
+			<form class="login-form" action="#" method="post" novalidate>
+				<label class="field">
+					<span class="field-label">Full name</span>
+					<input id="signupName" name="name" type="text" class="input" placeholder="Your full name" required>
+				</label>
+
+				<label class="field">
+					<span class="field-label">Email</span>
+					<input id="signupEmail" name="email" type="email" class="input" placeholder="you@example.com" required>
+				</label>
+
+				<label class="field">
+					<span class="field-label">Password</span>
+					<input id="signupPassword" name="password" type="password" class="input" placeholder="Create a password" required>
+				</label>
+
+				<label class="field">
+					<span class="field-label">Confirm password</span>
+					<input id="signupPasswordConfirm" name="passwordConfirm" type="password" class="input" placeholder="Confirm password" required>
+				</label>
+
+				<button class="btn" type="submit">Create account</button>
+
+				<div class="options">
+					<a href="../login.html" class="link">Already have an account? Sign in</a>
+				</div>
+			</form>
+		</div>
+	</div>
+
+</body>
+</html>
+

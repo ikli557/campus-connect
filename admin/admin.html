@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2>Admin Panel</h2>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<aside class="sidebar">
+  <a class="active" onclick="showSection('dashboard', this)">Dashboard</a>
+  <a onclick="showSection('events', this)">Events</a>
+  <a onclick="showSection('feedback', this)">Feedback</a> <!-- NEW LINK -->
+</aside>
+
+<main class="content">
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="page active">
+    <h3>Dashboard</h3>
+    <div class="stats">
+      <div class="card">Total Events<br><b id="totalEvents">0</b></div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events" class="page">
+    <h3>Manage Events</h3>
+
+    <div class="card">
+      <input id="eventTitle" placeholder="Event title">
+      <textarea id="eventDesc" placeholder="Event description"></textarea>
+      <input type="date" id="eventDate">
+      <input type="file" id="eventImage" accept="image/*">
+      <img id="preview" class="preview" />
+      <button onclick="addEvent()">Add Event</button>
+    </div>
+
+    <div id="eventList"></div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback" class="page">
+    <h3>User Feedback</h3>
+    <div id="feedbackList">Loading feedback...</div>
+  </section>
+
+</main>
+
+<script src="admin.js"></script>
+<script>
+  // Function to switch sections
+  function showSection(id, el) {
+    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+
+    if(id === 'feedback') loadFeedback();
+  }
+
+  // Load feedback submissions from localStorage
+  function loadFeedback() {
+    const feedbackList = document.getElementById('feedbackList');
+    const submissions = JSON.parse(localStorage.getItem('feedbackSubmissions')) || [];
+
+    if (submissions.length === 0) {
+      feedbackList.innerHTML = "<p>No feedback yet.</p>";
+      return;
+    }
+
+    feedbackList.innerHTML = submissions.map(sub => `
+      <div class="card submission-card">
+        <strong>Name:</strong> ${sub.name || "Anonymous"}<br>
+        <strong>Email:</strong> ${sub.email || "N/A"}<br>
+        <strong>Feedback:</strong> ${sub.feedback}<br>
+        <em>${sub.date}</em>
+      </div>
+    `).join('');
+  }
+
+  // Optional: load dashboard stats if you have any
+  window.onload = () => {
+    if(document.getElementById('totalEvents')) {
+      const events = JSON.parse(localStorage.getItem('events')) || [];
+      document.getElementById('totalEvents').innerText = events.length;
+    }
+  }
+</script>
+
+</body>
+</html>

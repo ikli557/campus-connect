@@ -1,0 +1,119 @@
+/* Basic reset */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    background: linear-gradient(135deg,var(--bg-start), var(--bg-mid), var(--bg-end));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+}
+
+.page-bg{ width:100%; max-width:1100px; display:flex; align-items:center; justify-content:center }
+
+.login-card{
+    width: 100%;
+    max-width: 420px;
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 36px 32px;
+    box-shadow: 0 10px 30px rgba(17,24,39,0.12), 0 2px 6px rgba(17,24,39,0.06);
+    transform-origin: center;
+    animation: cardEnter 520ms cubic-bezier(.22,.9,.31,1) both;
+}
+
+.brand{ text-align:center; margin-bottom:18px }
+.logo{ display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,var(--logo-1),var(--logo-2)); color:white; font-size:24px; margin:0 auto 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+.brand h1{ margin:0; font-size:20px; color:#111827; font-weight:600 }
+.brand .lead{ margin:6px 0 0; font-size:13px; color:#6b7280 }
+
+.login-form{ display:block; margin-top:6px }
+.field{ display:block; margin-bottom:14px }
+.field-label{ display:block; font-size:12px; color:#374151; margin-bottom:8px }
+
+.input{
+    width:100%;
+    padding: 12px 14px;
+    font-size:14px;
+    background:var(--input-bg); /* subtle pane */
+    border-radius:10px;
+    border: none; /* no border */
+    outline: none;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.input::placeholder{ color:#9ca3af }
+.input:focus{
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99,102,241,0.12), inset 0 1px 0 rgba(255,255,255,0.7);
+    background: var(--card-bg);
+}
+
+.btn{
+    width:100%;
+    margin-top:6px;
+    padding:12px 14px;
+    font-weight:600;
+    color:white;
+    background: linear-gradient(90deg,#6d28d9,#7c3aed);
+    border-radius:10px;
+    border: none;
+    cursor:pointer;
+    box-shadow: 0 8px 24px rgba(124,58,237,0.18);
+    transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+.btn:hover{ transform: translateY(-2px); box-shadow: 0 14px 40px rgba(124,58,237,0.18) }
+
+.options{ display:flex; justify-content:center; gap:8px; margin-top:12px; align-items:center }
+.link{ color:#4f46e5; text-decoration:none; font-size:13px }
+.link:hover{ text-decoration:underline }
+.sep{ color:#9ca3af }
+
+@keyframes cardEnter{
+    from{ opacity:0; transform: translateY(16px) scale(.995) }
+    to{ opacity:1; transform: translateY(0) scale(1) }
+}
+
+/* small floating effect while idle */
+.login-card:hover{ transform: translateY(-4px); transition: transform 220ms cubic-bezier(.22,.9,.31,1) }
+
+/* Settings page specific */
+avatar-row{ display:flex; gap:14px; align-items:center }
+.avatar-preview{ width:86px; height:86px; border-radius:12px; background:linear-gradient(135deg,var(--logo-1),var(--logo-2)); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--accent-1); font-size:24px; background-size:cover; background-position:center }
+.input-file{ padding:8px 6px }
+
+
+/* Chat layout */
+.chat-wrap{ width:100%; max-width:1000px; display:flex; gap:18px }
+.chat-list{ width:260px; background: var(--card-bg); border-radius:12px; padding:12px; box-shadow: 0 6px 20px rgba(17,24,39,0.06); display:flex; flex-direction:column }
+.chat-list-header{ font-weight:600; color:var(--text); padding:6px 0; margin-bottom:6px }
+.conv-list{ list-style:none; padding:0; margin:0; overflow:auto }
+.conv-item{ padding:10px 8px; border-radius:8px; cursor:pointer; color:var(--muted) }
+.conv-item.active{ background:linear-gradient(90deg,var(--bg-mid),var(--card-bg)); color:var(--accent-1); font-weight:600 }
+
+.chat-main{ flex:1; background:var(--card-bg); border-radius:12px; display:flex; flex-direction:column; box-shadow: 0 10px 30px rgba(17,24,39,0.08); position: relative }
+.chat-header{ padding:12px 16px; border-bottom:1px solid rgba(0,0,0,0.04); display:flex; justify-content:space-between; align-items:center }
+.chat-title{ font-weight:600 }
+.messages{ padding:18px; flex:1; overflow:auto; display:flex; flex-direction:column; gap:10px; background: linear-gradient(180deg,var(--bg-mid),var(--bg-end)); position: relative }
+.msg{ display:flex }
+.msg.me{ justify-content:flex-end }
+.bubble{ max-width:78%; padding:10px 14px; border-radius:14px; background:linear-gradient(90deg,var(--bg-mid),var(--card-bg)); color:var(--text) }
+.msg.them .bubble{ background:var(--bg-start); color:var(--muted) }
+
+.chat-form{ display:flex; gap:10px; padding:12px; border-top:1px solid #f3f4f6 }
+.chat-form .input{ flex:1 }
+
+.send-heart{ position:absolute; right:24px; bottom:80px; font-size:22px; animation:heartPop .9s ease forwards; opacity:0.9 }
+
+@keyframes heartPop{ 0%{ transform:translateY(6px) scale(.6); opacity:0 } 40%{ transform:translateY(-6px) scale(1.08); opacity:1 } 100%{ transform:translateY(-20px) scale(.9); opacity:0 } }
+
+/* Romantic theme */
+:root[data-theme='romance']{ --accent1: #ff8aa2; --accent2: #ff5f7a }
+:root[data-theme='romance'] .logo{ background:linear-gradient(135deg,var(--accent1),var(--accent2)) }
+
+

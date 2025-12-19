@@ -1,0 +1,282 @@
+  <!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Campus Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/base.css">
+    <meta name="theme-color" content="#FF7158" />
+    <link rel="stylesheet" href="styles/style.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo"></div>
+        <span>Campus Connect</span>
+      </div>
+      <!-- Home user display: shows name and avatar when logged in -->
+      <div id="homeUser" class="home-user" style="display:flex;align-items:center;gap:8px;margin-left:auto">
+        <a href="pages/profile.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit">
+          <div id="homeAvatar" style="width:40px;height:40px;border-radius:50%;background-size:cover;background-position:center;background-color:#eee;flex:0 0 40px"></div>
+          <span id="homeName" style="font-weight:600">Guest</span>
+        </a>
+      </div>
+      <p>Meet on Campus, Connect for Real.</p>
+    </header>
+    <nav class="nav">
+      <a href="#home" class="nav-link" id="nav-home">Home</a>
+      <a href="pages/login.html" class="nav-link" id="nav-login">Login</a>
+      <a href="pages/sign.html" class="nav-link" id="nav-signup">Sign Up</a>
+      <a href="discover.html" class="nav-link" id="nav-discover">Discover</a>
+      <a href="pages/profile.html" class="nav-link" id="nav-profile">Profile</a>
+      <a href="events.html" class="nav-link" id="nav-events">Events</a>
+      <a href="contact.html" class="nav-link" id="nav-moderation">Contact </a>
+            <a href="matches.html" class="nav-link" id="nav-matches">Matches</a>
+      <a href="pages/chat.html" class="nav-link" id="nav-chat">Chat</a>
+        <a href="pages/settings.html" class="nav-link" id="nav-settings">Settings</a>
+      <a href="admin/admin.html" class="nav-link" id="nav-admin">Admin</a>
+    </nav>
+
+    <main>
+      <section id="home" class="page">
+        <div class="hero">
+          <div class="hero-banner">
+            <div class="bg" id="homeBg">
+              <img src="image.png" alt="hero" class="hero-img" />
+            </div>
+            <div class="overlay">
+              <div class="overlay-content">
+                <h1 class="overlay-title">Meet on Campus, Connect for Real</h1>
+                <p class="overlay-sub">Discover people, events, and connections that matter.</p>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      
+            <div id="loginMsg"></div>
+          </div>
+              <section id="profile" class="page hidden">
+        <h2>Profile</h2>
+        <div class="card">
+          <div id="profileInfo"></div>
+          <label>Display Name <input id="displayName" /></label>
+          <label>Bio <input id="bio" /></label>
+          <button id="saveProfileBtn">Save Profile</button>
+          <hr />
+          <label>Interests (comma-separated) <input id="interestsInput" /></label>
+          <button id="saveInterestsBtn">Save Interests</button>
+          <div id="interestsMsg"></div>
+          <hr />
+          <label>Photo Base64 <input id="photoBase64" placeholder="data:image/jpeg;base64,..." /></label>
+          <button id="uploadPhotoBtn">Upload Photo</button>
+          <label>Photo File <input id="photoFile" type="file" accept="image/png,image/jpeg" /></label>
+          <button id="uploadFileBtn">Upload File</button>
+          <button id="loadPhotosBtn">Load My Photos</button>
+          <ul id="photosList"></ul>
+        </div>
+      </section>
+
+      <section id="settings" class="page hidden">
+        <h2>Settings</h2>
+        <div class="card">
+          <button id="deleteAccountBtn">Delete My Account</button>
+          <div id="deleteMsg"></div>
+        </div>
+      </section>
+
+      <section id="verification" class="page hidden">
+        <h2>Verification</h2>
+        <div class="card">
+          <label>ID Images JSON <input id="verIdImages" /></label>
+          <button id="submitIdBtn">Submit ID</button>
+          <label>Liveness Result JSON <input id="verLive" /></label>
+          <button id="submitLiveBtn">Submit Liveness</button>
+          <button id="verStatusBtn">Check Status</button>
+          <div id="verStatus"></div>
+        </div>
+      </section>
+
+      <section id="events" class="page hidden">
+        <h2>Events</h2>
+        <div class="card">
+          <label>Title <input id="evtTitle" /></label>
+          <label>Description <input id="evtDesc" /></label>
+          <label>Start Time <input id="evtStart" type="datetime-local" /></label>
+          <label>Location <input id="evtLoc" /></label>
+          <label>Capacity <input id="evtCap" type="number" /></label>
+          <label>Community <input id="evtComm" /></label>
+          <button id="createEvtBtn">Create Event</button>
+        </div>
+        <div class="card">
+          <h3>Upcoming</h3>
+          <ul id="evtList"></ul>
+        </div>
+      </section>
+
+      <section id="people" class="page hidden">
+        <h2>Discover</h2>
+        <div class="swipe-container">
+          <div id="swipeStack" class="swipe-stack"></div>
+          <div class="action-btns">
+            <button class="btn dislike" id="btnDislike">✕</button>
+            <button class="btn like" id="btnLike">♥</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="matches" class="page hidden">
+        <h2>Matches</h2>
+        <div class="card">
+          <button id="loadRecsBtn">Load Recommendations</button>
+          <ul id="recsList"></ul>
+          <label>Other User ID <input id="recOtherId" /></label>
+          <button id="likeBtn">Like</button>
+          <button id="passBtn">Pass</button>
+        </div>
+        <div class="card">
+          <button id="loadMatchesBtn">Load Matches</button>
+          <ul id="matchesList"></ul>
+        </div>
+      </section>
+
+      <section id="chat" class="page hidden">
+        <div class="chat-layout">
+          <aside class="chat-sidebar">
+            <div class="chat-sidebar-header">Chats</div>
+            <div class="chat-actions">
+              <input id="otherUserId" class="chat-input" placeholder="Other User ID" />
+              <button id="createChatBtn" class="btn">New Chat</button>
+            </div>
+            <ul id="chatList" class="chat-list"></ul>
+          </aside>
+          <div class="chat-window">
+            <div class="chat-header">
+              <div id="chatTitle" class="chat-title">Select a chat</div>
+              <div id="typing" class="typing"></div>
+            </div>
+            <div id="messages" class="messages"></div>
+            <div class="composer">
+              <input id="msgInput" class="composer-input" placeholder="Type a message" />
+              <button id="sendMsgBtn" class="btn">Send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="moderation" class="page hidden">
+        <h2>Moderation</h2>
+        <div class="card">
+          <h3>Report</h3>
+          <label>Target Type <input id="repType" placeholder="user|message|event" /></label>
+          <label>Target ID <input id="repTarget" /></label>
+          <label>Reason <input id="repReason" /></label>
+          <button id="sendReportBtn">Send Report</button>
+          <div id="reportMsg"></div>
+        </div>
+        <div class="card">
+          <h3>Block</h3>
+          <label>User ID <input id="blockUserId" /></label>
+          <button id="blockBtn">Block User</button>
+          <button id="unblockBtn">Unblock User</button>
+          <div id="blockMsg"></div>
+        </div>
+        <div class="card">
+          <h3>Admin Reports</h3>
+          <button id="listReportsBtn">List Open Reports</button>
+          <ul id="reportsList"></ul>
+          <label>Report ID <input id="actionReportId" /></label>
+          <label>Status <input id="actionStatus" placeholder="actioned|closed" /></label>
+          <button id="applyActionBtn">Apply Action</button>
+          <div id="actionMsg"></div>
+        </div>
+        <div class="card">
+          <h3>Verification Queue</h3>
+          <button id="verQueueBtn">Load Queue</button>
+          <ul id="verQueue"></ul>
+          <label>User ID <input id="verUserId" /></label>
+          <label>Decision <input id="verDecision" placeholder="approved|declined" /></label>
+          <button id="verApplyBtn">Apply Review</button>
+          <div id="verQueueMsg"></div>
+        </div>
+        <div class="card">
+          <h3>Admin Users</h3>
+          <button id="adminUsersBtn">Load Users</button>
+          <ul id="adminUsers"></ul>
+          <label>User ID <input id="adminUserId" /></label>
+          <label>Status <input id="adminUserStatus" placeholder="active|suspended|deleted" /></label>
+          <button id="adminUserApplyBtn">Apply User Status</button>
+          <div id="adminUsersMsg"></div>
+        </div>
+      </section>
+
+      <section id="notifications" class="page hidden">
+        <h2>Notifications</h2>
+        <div class="card">
+          <button id="loadNotifsBtn">Load Notifications</button>
+          <ul id="notifsList"></ul>
+          <button id="markReadBtn">Mark Unread Read</button>
+          <div id="notifsMsg"></div>
+        </div>
+      </section>
+
+      <section id="admin" class="page hidden">
+        <h2>Admin: Users</h2>
+        <div class="card">
+            <div class="row"><button id="refreshAdminUsersBtn">Refresh</button><div id="adminMsg"></div></div>
+            <div style="margin-top:12px">Current default model: <strong id="currentDefaultModel">(loading)</strong></div>
+            <div style="margin-top:12px">
+              <label for="adminThemeSelect">Site default theme:</label>
+              <select id="adminThemeSelect" style="margin-left:8px">
+                <option value="default">Default (white)</option>
+                <option value="dark">Dark (black)</option>
+                <option value="romance">Romantic (warm)</option>
+              </select>
+              <button id="adminSaveThemeBtn" class="btn" style="margin-left:8px">Apply</button>
+              <button id="adminPersistThemeBtn" class="btn" style="margin-left:8px">Persist to config</button>
+              <button id="adminResetThemeBtn" class="btn" style="margin-left:8px;background:#fff;color:var(--text);">Reset Theme</button>
+              <div id="adminThemeMsg" style="margin-top:8px;color:#6b7280"></div>
+            </div>
+          <div id="adminUsersTable"></div>
+        </div>
+        <div class="card">
+          <h3>Home Image</h3>
+          <div class="row">
+            <label>Image <input id="adminHeroFile" type="file" accept="image/png,image/jpeg" /></label>
+            <button id="adminHeroApplyBtn">Apply</button>
+            <div id="adminHeroMsg"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+  // Admin link access
+  const adminLink = document.getElementById('nav-admin');
+  if(localStorage.getItem('adminLoggedIn') !== 'true'){
+    // hide admin link for normal users
+    adminLink.style.display = 'none';
+  }
+
+  // Handle admin link click
+  adminLink.addEventListener('click', function(e){
+    e.preventDefault();
+    if(localStorage.getItem('adminLoggedIn') === 'true'){
+      window.location.href = 'admin/admin.html';
+    } else {
+      alert('You must log in as admin!');
+      window.location.href = 'adminlogin.html';
+    }
+  });
+</script>
+
+
+    <script src="func.js"></script>
+    <script src="scripts/app.js"></script>
+  </body>
+  </html>

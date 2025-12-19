@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile</title>
+<style>
+  /* General reset */
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #fff1f4;
+    color: #333;
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* Page background */
+  .page-bg {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+  }
+
+  /* Profile card */
+  .profile-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(255,138,162,0.2);
+  }
+
+  .profile-header {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .profile-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .avatar-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #ff8aa2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.5rem;
+  }
+
+  .profile-identity h1 {
+    margin: 0;
+    color: #e96a86;
+    font-size: 1.5rem;
+  }
+
+  .profile-identity p {
+    margin: 4px 0 0;
+    color: #555;
+  }
+
+  .profile-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    background: #ff8aa2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .btn:hover { opacity: 0.9; }
+
+  .link {
+    color: #ff8aa2;
+    font-weight: bold;
+    font-size: 0.95rem;
+  }
+
+  .profile-body { margin-top: 30px; }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+
+  .profile-card-section h3, .profile-card-section h4 {
+    margin: 0 0 8px 0;
+    color: #e96a86;
+  }
+
+  .profile-card-section p {
+    margin: 0 0 12px 0;
+    color: #555;
+    font-size: 0.95rem;
+  }
+
+  .muted { color: #777; }
+
+  .profile-stats {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .stat {
+    background: #ffe2eb;
+    border-radius: 12px;
+    padding: 15px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #ff8aa2;
+  }
+
+  .stat-label { font-size: 0.85rem; color: #555; }
+
+  /* Back home arrow */
+  .back-home {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-size: 24px;
+    color: #ff8aa2;
+    font-weight: bold;
+  }
+
+  /* Responsive */
+  @media(max-width:700px){
+    .profile-grid { grid-template-columns: 1fr; }
+    .profile-stats { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<a class="back-home" href="../index.html" aria-label="Back to home">←</a>
+
+<div class="page-bg">
+  <div class="login-card profile-card">
+    <div class="profile-header">
+      <div class="profile-meta">
+        <div id="profileAvatar" class="avatar-circle" role="img" aria-label="Profile image">U</div>
+        <div class="profile-identity">
+          <h1 id="profileName">Your Name</h1>
+          <p class="lead" id="profileEmail">you@example.com</p>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <a href="settings.html" class="btn profile-edit">Edit profile</a>
+        <a id="signOutBtn" href="../index.html" class="link">Sign out</a>
+      </div>
+    </div>
+
+    <div class="profile-body">
+      <div class="profile-grid">
+        <div class="profile-card-section">
+          <h3>About</h3>
+          <p id="profileAbout" class="muted">—</p>
+
+          <h4>Personality</h4>
+          <p id="profilePersonality" class="muted">—</p>
+        </div>
+
+        <div class="profile-card-section">
+          <h4>Hobbies</h4>
+          <p id="profileHobbies" class="muted">—</p>
+
+          <h4 style="margin-top:12px">What I like in a partner</h4>
+          <p id="profileLikes" class="muted">—</p>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat">
+            <div class="stat-value" id="statConvs">0</div>
+            <div class="stat-label">Conversations</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="statMsgs">0</div>
+            <div class="stat-label">Messages</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="statMatches">0</div>
+            <div class="stat-label">Matches</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../scripts/app.js"></script>
+</body>
+</html>

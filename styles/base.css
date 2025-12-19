@@ -1,0 +1,99 @@
+/* base.css - shared resets and common UI tokens */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background: linear-gradient(135deg,#f6f9ff 0%, #eaf2ff 50%, #fff8f2 100%);
+  color: #111827;
+}
+
+:root{ --accent-1: #6d28d9; --accent-2: #7c3aed; --romance-1:#ff8aa2; --romance-2:#ff5f7a }
+
+.page-bg{ width:100%; max-width:1100px; display:flex; align-items:center; justify-content:center; min-height: calc(100vh - var(--header-height, 88px)); padding: 40px 20px; margin: 0 auto }
+:root{
+  --accent-1: #6d28d9; --accent-2: #7c3aed;
+  --romance-1: #ff8aa2; --romance-2: #ff5f7a;
+  /* layout tokens - default (white) */
+  --bg-start: #ffffff; --bg-mid: #ffffff; --bg-end: #ffffff;
+  --text: #111827; --muted: #6b7280;
+  --card-bg: #ffffff; --input-bg: #f8fafc;
+  --logo-1: #ff8a80; --logo-2: #ff5f7a;
+  /* nav background: default uses original logo gradient */
+  --nav-bg: linear-gradient(90deg, var(--logo-1), var(--logo-2));
+  /* fixed default nav header color (does not change with theme) */
+  --nav-default-bg: linear-gradient(90deg,#ff8a80,#ff5f7a);
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background: linear-gradient(135deg,var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%);
+  color: var(--text);
+}
+
+.logo{ display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,var(--logo-1),var(--logo-2)); color:white; font-size:24px; margin:0 auto 12px; box-shadow: 0 6px 18px rgba(255,90,110,0.18); }
+
+.page-bg{ width:100%; max-width:1100px; display:flex; align-items:center; justify-content:center; min-height: calc(100vh - var(--header-height, 88px)); padding: 40px 20px; margin: 0 auto }
+
+/* site header used on most pages */
+.app-header{ display:flex; align-items:center; gap:12px; padding:12px 20px; max-width:1100px; margin: 0 auto 8px; position:relative }
+.app-header .brand{ text-align:left; margin:0 }
+.home-user{ margin-left:auto }
+
+/* Toast notifications */
+.site-toast{
+  position:fixed; right:20px; bottom:22px; background:rgba(17,24,39,0.95); color:#fff; padding:10px 14px; border-radius:10px; box-shadow:0 10px 30px rgba(2,6,23,0.4); opacity:0; transform:translateY(8px) scale(.98); transition:all 260ms cubic-bezier(.2,.9,.2,1); z-index:9999; pointer-events:none; font-weight:600; font-size:14px
+}
+.site-toast.visible{ opacity:1; transform:translateY(0) scale(1); pointer-events:auto }
+
+/* Theme overrides */
+:root[data-theme='dark']{
+  --bg-start: #000000; --bg-mid: #000000; --bg-end: #000000;
+  --text: #ffffff; --muted: #9aa6b2;
+  --card-bg: #0b0b0b; --input-bg: #0d0d0d;
+  --accent-1: #22d3ee; --accent-2: #06b6d4;
+  --logo-1: #06b6d4; --logo-2: #0891b2;
+  /* keep nav dark in dark theme */
+  --nav-bg: var(--card-bg);
+}
+
+:root[data-theme='romance']{
+  --bg-start: #fff7f6; --bg-mid: #fff0f2; --bg-end: #fff5f3;
+  --text: #3b1b24; --muted: #6b4b55;
+  --card-bg: #fff6f7; --input-bg: #fff4f6;
+  --accent-1: #ff7a9e; --accent-2: #ff5f7a;
+  --logo-1: #ff8aa2; --logo-2: #ff5f7a;
+}
+
+/* Back to home floating button placed at bottom-left */
+.back-home{
+  position:fixed;
+  left:18px;
+  bottom:18px;
+  width:44px;
+  height:44px;
+  border-radius:999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  color:var(--text);
+  background:var(--card-bg);
+  box-shadow:0 8px 24px rgba(2,6,23,0.12);
+  z-index:9999;
+  font-size:20px;
+}
+.back-home:hover{ transform:translateY(-2px) }
+
+.brand{ text-align:center; margin-bottom:18px }
+.logo{ display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,#ff8a80,#ff5f7a); color:white; font-size:24px; margin:0 auto 12px; box-shadow: 0 6px 18px rgba(255,90,110,0.18); }
+
+.btn{ cursor:pointer }
+
+/* utility */
+.hidden{ display:none }

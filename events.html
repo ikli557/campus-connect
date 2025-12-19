@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Find a Friend | Events</title>
+  <link rel="stylesheet" href="events.css">
+</head>
+<body>
+
+<header>
+  <h1>Find a Friend</h1>
+  <p>Upcoming Events</p>
+</header>
+
+<main class="events-container" id="eventsContainer"></main>
+
+<script>
+const events = JSON.parse(localStorage.getItem("findAFriendEvents")) || [];
+const container = document.getElementById("eventsContainer");
+
+if(events.length === 0) {
+  container.innerHTML = "<p>No events available.</p>";
+}
+
+events.forEach(e => {
+  container.innerHTML += `
+    <div class="event-card">
+      ${e.image ? `<img src="${e.image}">` : `<img src="https://via.placeholder.com/300x180">`}
+      <h3>${e.title}</h3>
+      <p>${e.desc || ""}</p>
+      <span class="date">${e.date}</span>
+    </div>
+  `;
+});
+</script>
+</body>
+</html>
